@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg:        #060910;
+  --bg2:       #0d1117;
+  --bg3:       #111820;
+  --panel:     rgba(13,17,23,0.92);
+  --border:    rgba(99,179,237,0.18);
+  --border2:   rgba(99,179,237,0.35);
+  --accent:    #63b3ed;
+  --accent2:   #9f7aea;
+  --accent3:   #68d391;
+  --danger:    #fc8181;
+  --warn:      #f6ad55;
+  --text:      #e2e8f0;
+  --text2:     #94a3b8;
+  --text3:     #4a5568;
+  --glow:      rgba(99,179,237,0.12);
+  --font:      'Space Grotesk', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+input, textarea, select, button { font-family: var(--font); }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 8px; border: none;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary  { background: var(--accent); color: #000; }
+.btn-primary:hover:not(:disabled)  { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-secondary { background: rgba(99,179,237,0.1); color: var(--accent); border: 1px solid var(--border); }
+.btn-secondary:hover:not(:disabled) { background: rgba(99,179,237,0.2); }
+.btn-danger   { background: rgba(252,129,129,0.12); color: var(--danger); border: 1px solid rgba(252,129,129,0.25); }
+.btn-full { width: 100%; }
+
+input[type=text], textarea {
+  width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-size: 13px;
+  padding: 10px 12px; outline: none; transition: border-color 0.2s;
+}
+input[type=text]:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99,179,237,0.12);
+}
+textarea { resize: vertical; line-height: 1.5; }
+
+select {
+  width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-size: 13px;
+  padding: 8px 12px; outline: none; cursor: pointer;
+}
+
+.panel-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text3); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.panel-title::before {
+  content: ''; display: block; width: 3px; height: 10px;
+  background: var(--accent); border-radius: 2px;
+}
+
+.form-group { margin-bottom: 10px; }
+.form-label { font-size: 11px; color: var(--text2); margin-bottom: 5px; display: block; font-weight: 500; }
+.form-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:0.4} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+@keyframes slideIn  { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+@keyframes toastIn  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }

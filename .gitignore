@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+graphmind-ui/node_modules/
+graphmind-ui/dist/
+
+# Workspace state
+workspaces.json
+
+# OS
+.DS_Store
+Thumbs.db
